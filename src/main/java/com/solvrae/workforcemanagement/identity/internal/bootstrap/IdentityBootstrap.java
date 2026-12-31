@@ -11,13 +11,13 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import com.solvrae.workforcemanagement.common.security.PermissionProvider;
-import com.solvrae.workforcemanagement.identity.internal.auth.PasswordPolicy;
-import com.solvrae.workforcemanagement.identity.internal.domain.Permission;
-import com.solvrae.workforcemanagement.identity.internal.domain.PermissionRepository;
-import com.solvrae.workforcemanagement.identity.internal.domain.Role;
-import com.solvrae.workforcemanagement.identity.internal.domain.RoleRepository;
-import com.solvrae.workforcemanagement.identity.internal.domain.User;
-import com.solvrae.workforcemanagement.identity.internal.domain.UserRepository;
+import com.solvrae.workforcemanagement.identity.internal.auth.domain.PasswordPolicy;
+import com.solvrae.workforcemanagement.identity.internal.role.domain.Permission;
+import com.solvrae.workforcemanagement.identity.internal.role.domain.PermissionRepository;
+import com.solvrae.workforcemanagement.identity.internal.role.domain.Role;
+import com.solvrae.workforcemanagement.identity.internal.role.domain.RoleRepository;
+import com.solvrae.workforcemanagement.identity.internal.user.domain.User;
+import com.solvrae.workforcemanagement.identity.internal.user.domain.UserRepository;
 
 /** Mendaftarkan permission semua modul dan membuat SUPER_ADMIN pertama. Aman dijalankan berulang. */
 @Component

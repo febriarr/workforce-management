@@ -1,13 +1,12 @@
 package com.solvrae.workforcemanagement.identity;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.util.Set;
 import java.util.UUID;
+import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import com.solvrae.workforcemanagement.common.exception.AccessForbiddenException;
 import com.solvrae.workforcemanagement.identity.internal.security.AppPrincipal;
-import com.solvrae.workforcemanagement.identity.internal.user.UserAccessPolicy;
+import com.solvrae.workforcemanagement.identity.internal.user.domain.UserAccessPolicy;
 
 class UserAccessPolicyTests {
     private final UUID adminId = UUID.randomUUID();

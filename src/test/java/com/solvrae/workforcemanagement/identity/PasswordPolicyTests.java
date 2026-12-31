@@ -1,10 +1,9 @@
 package com.solvrae.workforcemanagement.identity;
 
 import static org.junit.jupiter.api.Assertions.*;
-
 import org.junit.jupiter.api.Test;
 import com.solvrae.workforcemanagement.identity.internal.IdentityException;
-import com.solvrae.workforcemanagement.identity.internal.auth.PasswordPolicy;
+import com.solvrae.workforcemanagement.identity.internal.auth.domain.PasswordPolicy;
 
 class PasswordPolicyTests {
     @Test

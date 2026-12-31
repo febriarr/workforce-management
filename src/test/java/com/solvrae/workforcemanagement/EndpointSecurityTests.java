@@ -3,6 +3,7 @@ package com.solvrae.workforcemanagement;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
+import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider;
 import org.springframework.core.annotation.AnnotatedElementUtils;
@@ -10,7 +11,6 @@ import org.springframework.core.type.filter.AnnotationTypeFilter;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import static org.junit.jupiter.api.Assertions.*;
 
 /** Endpoint bisnis tanpa @PreAuthorize menggagalkan build. Semua controller ditemukan otomatis. */
 class EndpointSecurityTests {

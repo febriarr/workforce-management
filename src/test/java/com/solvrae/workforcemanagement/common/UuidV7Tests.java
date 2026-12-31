@@ -1,8 +1,7 @@
 package com.solvrae.workforcemanagement.common;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.util.UUID;
+import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import com.solvrae.workforcemanagement.common.persistence.UuidV7;
 

@@ -14,8 +14,8 @@ import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.filter.OncePerRequestFilter;
 import com.solvrae.workforcemanagement.common.web.ErrorResponseWriter;
 import com.solvrae.workforcemanagement.identity.internal.IdentityError;
-import com.solvrae.workforcemanagement.identity.internal.domain.PermissionRepository;
-import com.solvrae.workforcemanagement.identity.internal.domain.UserRepository;
+import com.solvrae.workforcemanagement.identity.internal.role.domain.PermissionRepository;
+import com.solvrae.workforcemanagement.identity.internal.user.domain.UserRepository;
 
 /**
  * Memuat ulang user di setiap request, sehingga perubahan status, role, dan permission langsung berlaku.
