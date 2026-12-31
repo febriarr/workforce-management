@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.session.FindByIndexNameSessionRepository;
 import org.springframework.session.Session;
 import org.springframework.stereotype.Component;
-import com.solvrae.workforcemanagement.identity.internal.user.domain.User;
+import com.solvrae.workforcemanagement.identity.internal.domain.User;
 
 @Component
 @RequiredArgsConstructor

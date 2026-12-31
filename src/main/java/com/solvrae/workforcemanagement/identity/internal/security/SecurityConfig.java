@@ -33,8 +33,8 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import com.solvrae.workforcemanagement.common.exception.CommonError;
 import com.solvrae.workforcemanagement.common.web.ErrorResponseWriter;
-import com.solvrae.workforcemanagement.identity.internal.role.domain.PermissionRepository;
-import com.solvrae.workforcemanagement.identity.internal.user.domain.UserRepository;
+import com.solvrae.workforcemanagement.identity.internal.domain.PermissionRepository;
+import com.solvrae.workforcemanagement.identity.internal.domain.UserRepository;
 
 @Configuration
 @EnableMethodSecurity

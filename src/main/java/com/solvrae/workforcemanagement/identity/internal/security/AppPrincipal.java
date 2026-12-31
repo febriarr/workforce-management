@@ -11,10 +11,6 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import com.solvrae.workforcemanagement.common.security.CurrentUser;
-import com.solvrae.workforcemanagement.identity.internal.role.domain.Permission;
-import com.solvrae.workforcemanagement.identity.internal.role.domain.PermissionRepository;
-import com.solvrae.workforcemanagement.identity.internal.role.domain.Role;
-import com.solvrae.workforcemanagement.identity.internal.user.domain.User;
 
 /** Identitas user yang sedang login. Ikut diserialisasi ke tabel session, jadi jangan masukkan entity atau password. */
 public record AppPrincipal(UUID userId, UUID employeeId, String loginId, Set<String> roles, Set<String> permissions,

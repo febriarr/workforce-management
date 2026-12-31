@@ -1,5 +1,6 @@
 package com.solvrae.workforcemanagement.common.exception;
 
+
 /**
  * Induk semua exception bisnis.
  * Hanya {@link ErrorCode#publicMessage()} yang dikirim ke user.

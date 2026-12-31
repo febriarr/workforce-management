@@ -1,9 +1,10 @@
 package com.solvrae.workforcemanagement.identity;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
-import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import com.solvrae.workforcemanagement.identity.internal.security.LoginRateLimiter;
 

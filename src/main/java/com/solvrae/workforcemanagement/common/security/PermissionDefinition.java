@@ -1,5 +1,6 @@
 package com.solvrae.workforcemanagement.common.security;
 
+
 /**
  * @param name           format {@code resource:action}
  * @param grantedToAdmin diberikan ke role ADMIN saat permission pertama kali didaftarkan

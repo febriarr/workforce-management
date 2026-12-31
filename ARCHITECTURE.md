@@ -8,46 +8,13 @@ Satu aplikasi Spring Boot yang dibagi per modul (modular monolith) dengan Spring
 com.solvrae.workforcemanagement
   common            modul terbuka, tanpa logika bisnis
   audit             AuditTrail (API publik)
-  organization
     OrganizationService        API publik modul
     internal
-      clientcompany            domain, usecase, query, web
-      worksite                 domain, usecase, query, web
-      department               domain, usecase, query, web
-      division                 domain, usecase, query, web
-      service                  OrganizationServiceImpl
-      OrganizationPermissions
-  identity
-    internal
-      user                     domain, usecase, query, service, web
-      role                     domain, usecase, query, service, web   (termasuk Permission)
-      device                   domain, usecase, query, service, web
-      auth                     domain, usecase, web
       security                 konfigurasi Security, filter, session
       bootstrap                sinkron permission dan SUPER_ADMIN pertama
-      IdentityError, IdentityException, IdentityPermissions
-  employee
-    internal
-      employee                 domain
 ```
 
 Arah dependensi: `identity` memakai `organization`, `audit`, `common`. `organization` memakai `audit`, `common`. `audit` memakai `common`.
-
-## Isi package per domain
-
-Di dalam `internal`, satu domain satu package. Buat sub-package hanya bila ada isinya.
-
-| Package | Isi |
-|---|---|
-| `domain` | entity, repository, aturan murni tanpa bean |
-| `usecase` | satu class per aksi tulis |
-| `query` | `XxxQueries` dan record view |
-| `service` | komponen yang dipakai bersama beberapa use case, misalnya `UserGuard` |
-| `web` | controller dan record request |
-
-Implementasi API publik modul tetap di `internal/service`, karena satu interface bisa mencakup beberapa domain.
-
-Spring Modulith hanya menjaga batas antar modul. Batas antar domain dalam satu modul tidak diperiksa otomatis.
 
 ## Pola use case
 
@@ -55,12 +22,8 @@ Alurnya `Controller → UseCase → Repository`.
 
 * Satu aksi tulis satu class `XxxUseCase` dengan method `execute`. Transaksi ada di sana.
 * Use case tidak memanggil use case lain. Logika bersama ditaruh di komponen domain, misalnya `UserGuard` dan `SessionTerminator`.
-* Baca data lewat class `XxxQueries`, satu per domain.
 * Tidak perlu interface untuk tiap use case. Interface hanya untuk API antar modul.
 * Controller tidak pernah mengembalikan entity, selalu record view.
-* Lebih dari 3 input, atau ada parameter bertipe sama yang berurutan (di luar actor dan id target): pakai record `Command` di dalam use case.
-* `Request` (web, validasi bentuk input) terpisah dari `Command`. Pemanggil di luar controller harus memvalidasi sendiri.
-* Record yang berisi password meng-override `toString()`.
 * Controller modul sendiri memanggil use case dan query langsung.
 
 ## API antar modul
